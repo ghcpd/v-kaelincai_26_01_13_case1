@@ -1,0 +1,111 @@
+# Final Prompt: Bug Fix Validation Task
+
+## Role & Objective
+You are a skilled Python developer and QA engineer. Your task is to validate a completed bug-fix project for the fake-useragent library (Issue #333 - Limited User-Agent Randomness). You must execute the entire fixed project, verify successful launch, run all automated tests, capture outputs/logs, and deliver a comprehensive pass/fail report.
+
+## Inputs & Context
+- **Original buggy project location:** C:\BugBash\workSpace2\issue_project
+  - Demonstrates the bug: ~28 unique user-agents from 10,000 iterations
+- **Fixed project location:** C:\BugBash\workSpace2\oswe-mini-m23a1s255-new\issue_project_fixed
+  - Should produce 300+ unique user-agents from 10,000 iterations
+  - Contains: fixed_version.py, src/fake_useragent_fixed/, tests/, FIX_REPORT.md
+- **Success criterion:** 300+ unique user-agents from 10,000 iterations
+
+## Step-by-Step Instructions
+
+### Phase 1: Reproduce Original Bug (Baseline)
+1. Navigate to C:\BugBash\workSpace2\issue_project
+2. Execute: `python buggy_version.py`
+3. Capture output and confirm it shows ~28 unique user-agents (this is expected)
+
+### Phase 2: Run Fixed Project Verification
+1. Navigate to C:\BugBash\workSpace2\oswe-mini-m23a1s255-new\issue_project_fixed
+2. Execute the fixed verification script: `python fixed_version.py`
+3. Capture full output, including iteration count and unique user-agent count
+4. Verify result: unique count must be ≥ 300
+
+### Phase 3: Execute Automated Tests
+1. Ensure pytest is installed: `python -m pip install pytest` (if needed)
+2. Run fast smoke tests: `pytest -q` (should complete in <1 second)
+3. Run full diversity test (slow): `pytest -q tests/test_randomness.py::test_full_diversity` (should take 1-2 seconds)
+4. Capture all pytest output and exit codes
+
+### Phase 4: Verify Project Integrity
+1. Confirm original project files in C:\BugBash\workSpace2\issue_project remain unchanged (spot-check 2-3 key files)
+2. Confirm all imports in fixed project use `fake_useragent_fixed` (not `fake_useragent`)
+3. Verify directory structure matches expected layout
+
+### Phase 5: Diagnostic Data Collection
+1. Run loader inspection in fixed project:
+   ```python
+   import sys
+   sys.path.insert(0, 'src')
+   from fake_useragent_fixed import utils
+   data = utils.load()
+   print('Total entries loaded:', len(data))
+   print('Unique useragents:', len({d['useragent'] for d in data}))
+   ```
+2. Collect sample user-agent strings (first 5) from the fixed loader
+3. Document any augmentation or synthetic generation observed
+
+## Output Specification
+
+Deliver a comprehensive validation report with the following sections:
+
+### 1. Executive Summary
+- Clear pass/fail verdict for the entire project
+- One-line summary: "All tests passed" or list specific failures
+
+### 2. Baseline (Original Bug)
+- Command executed: `python buggy_version.py`
+- Output: Iterations, Unique count (~28 expected)
+- Status: CONFIRMED BUG (expected)
+
+### 3. Fixed Project Verification
+- Command executed: `python fixed_version.py`
+- Output: Iterations, Unique count
+- Status: PASSED if unique ≥ 300, FAILED otherwise
+- Evidence: exact numbers captured
+
+### 4. Automated Tests Results
+- **Fast tests**: Number passed/failed, duration, any warnings
+- **Slow diversity test**: Passed/Failed, duration, assertions verified
+- Exit codes: 0 = success, non-zero = failure
+
+### 5. Project Integrity Checks
+- Original project unchanged: YES/NO (with evidence)
+- Import paths correct: YES/NO (sample files verified)
+- Directory structure valid: YES/NO
+
+### 6. Diagnostic Data
+- Total entries loaded (fixed): [number]
+- Unique useragents in loader output (fixed): [number]
+- Sample user-agents: [first 5 strings]
+- Augmentation notes: [if applicable]
+
+### 7. Final Verdict
+- **Overall Status**: ALL TESTS PASSED or TESTS FAILED
+- **Criteria Met**:
+  - ✓ or ✗ Fixed project produces 300+ unique UAs
+  - ✓ or ✗ All pytest tests pass
+  - ✓ or ✗ Original project unchanged
+  - ✓ or ✗ No errors or crashes
+- **Explicit Statement**: "All test cases passed" or list failures with details
+
+## Constraints & Preferences
+- Use PowerShell or cmd commands appropriate for Windows (C:\ paths)
+- Capture full stdout/stderr for all executions
+- If any command fails, document the error trace and continue with diagnostics
+- Report exact unique-agent counts, not approximations
+- Do not modify any files during validation
+- All paths are absolute Windows paths (no environment variables)
+
+## Quality Gates
+Before completing, verify:
+✓ Original bug reproduced and documented (baseline)
+✓ Fixed version executed successfully with output captured
+✓ All pytest tests (fast + slow) have been run and results recorded
+✓ Unique user-agent count for fixed project is ≥ 300
+✓ No modifications made to original issue_project/
+✓ Final verdict explicitly states whether ALL tests passed or which tests failed
+✓ All captured outputs and logs are included in the report
