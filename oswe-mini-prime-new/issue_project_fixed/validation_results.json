@@ -1,0 +1,45 @@
+{
+  "python_version": "3.12.10",
+  "original": {
+    "iterations": 10000,
+    "unique": null,
+    "error": "Traceback (most recent call last):\n  File \"C:\\BugBash\\workSpace1\\issue_project_fixed\\full_validation.py\", line 26, in <module>\n    from fake_useragent import UserAgent as OrigUA\nModuleNotFoundError: No module named 'fake_useragent'\n"
+  },
+  "fixed": {
+    "iterations": 10000,
+    "unique": 510,
+    "error": null,
+    "getBrowser_random_type": "dict"
+  },
+  "api_checks": {
+    "fixed": [
+      [
+        "chrome",
+        true,
+        "str"
+      ],
+      [
+        "firefox",
+        true,
+        "str"
+      ],
+      [
+        "safari",
+        true,
+        "str"
+      ],
+      [
+        "edge",
+        true,
+        "str"
+      ],
+      [
+        "random",
+        true,
+        "str"
+      ]
+    ],
+    "original": []
+  },
+  "timed_at": "2026-01-13 13:11:13"
+}
