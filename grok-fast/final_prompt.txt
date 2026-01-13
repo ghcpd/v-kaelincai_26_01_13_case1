@@ -1,0 +1,57 @@
+# Bug Fix Task: Issue #333 - Limited User-Agent Randomness
+
+## Problem Description
+
+The `issue_project` directory contains a fake-useragent library implementation with a critical bug. When generating random user-agent strings, the library only produces approximately 28 unique values out of 10,000 iterations, severely limiting randomness and defeating the library's purpose.
+
+## Your Task
+
+1. **Analyze the code** in `issue_project/src/fake_useragent/` to identify the root cause of limited randomness
+2. **Create a fixed version** in a new directory called `issue_project_fixed/`
+3. **Implement the fix** to achieve at least 300+ unique user-agents from 10,000 iterations
+4. **Verify the fix** works correctly
+
+## Implementation Requirements
+
+### Directory Structure
+Create the following structure for the fixed version:
+```
+issue_project_fixed/
+├── fixed_version.py
+└── src/
+    └── fake_useragent_fixed/
+        ├── __init__.py
+        ├── [other necessary .py files]
+        └── data/
+            └── [data files]
+```
+
+### Critical Rules
+- ❌ Do NOT modify any files in `issue_project/`
+- ✅ Create a completely new `issue_project_fixed/` directory
+- ✅ Copy and modify necessary source files
+- ✅ Update all import paths to use `fake_useragent_fixed` instead of `fake_useragent`
+- ✅ Achieve 300+ unique user-agents from 10,000 iterations
+
+### Testing Script
+Create `fixed_version.py` that:
+- Imports from `fake_useragent_fixed`
+- Generates 10,000 random user-agent strings
+- Counts and reports unique values
+- Confirms the bug is fixed
+
+### Success Criteria
+1. ✅ `issue_project_fixed/` directory created with proper structure
+2. ✅ `python fixed_version.py` produces 300+ unique user-agents
+3. ✅ Original `issue_project/` remains unchanged
+4. ✅ All import paths reference `fake_useragent_fixed`
+5. ✅ Code runs without errors
+
+### Investigation Focus
+- How user-agent data is loaded and filtered
+- Data source format and content
+- Caching mechanisms
+- Random selection algorithm
+- Filtering criteria that may be too restrictive
+
+Deliver the fixed project with validation confirming 300+ unique user-agents achieved.
